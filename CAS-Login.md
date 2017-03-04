@@ -43,7 +43,10 @@ This slider contains `xpath` parameters to get the user attributes.
     ),
     substring(
       cas:user,
-      1 div not(cas:attributes/cas:attribute[@name = 'uid' or @name = 'edupersonprincipalname'])
+      1 div not(cas:attributes/cas:attribute[
+                  @name = 'uid'
+               or @name = 'edupersonprincipalname'
+      ])
     )
   )
   ~~~
@@ -103,33 +106,12 @@ This slider contains `xpath` parameters to get the user attributes.
 * `Integer groups` To consider integer groups as their Joomla! identifier.
 
 `Connection`
+------------
 
-:   
-
-    Automatic login
-
-    :   To automatically log in a user when he is already logged in on
-        the CAS server.
-
-    Automatic logout
-
-    :   To automatically log out a user on the CAS server when he logs
-        out on the Joomla! site.
-
-    Logout URL
-
-    :   The logout URL transmitted to the CAS server.
-
-    Timeout
-
-    :   The timeout server
-
-    Certificate file
-
-    :   The file path holding one or more certificates to verify the
-        peer with.
-
-    Certificate path
-
-    :   The directory path holding multiple CA certificates.
+* `Automatic login` To automatically log in a user when he is already logged in on the CAS server.
+* `Automatic logout` To automatically log out a user on the CAS server when he logs out on the Joomla! site.
+* `Logout URL` The logout URL transmitted to the CAS server.
+* `Timeout` The timeout server
+* `Certificate file` The file path holding one or more certificates to verify the peer with.
+* `Certificate path` The directory path holding multiple CA certificates.
 
