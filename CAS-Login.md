@@ -14,33 +14,27 @@ the external login plugins and the other panel contains the parameters
 specific to the `CAS Plugin`.
 
 `CAS parameters`
+----------------
 
-:   
-
-    `URL`
-
-    :   The `CAS` server URL (`cas.univ-montp2.fr` for instance).
-
-    `Path`
-
-    :   The `CAS` server path (`cas` for instance).
-
-    `Port`
-
-    :   The `CAS` server port (`443` for instance).
+* `Use SSL` Use or not a secured connection
+* `URL` The `CAS` server URL (`cas.univ-montp2.fr` for instance).
+* `Path` The `CAS` server path (`cas` for instance).
+* `Port` The `CAS` server port (`443` for instance).
 
 `Attributes`
+------------
 
-:   This slider contains `xpath` parameters to get the user attributes.
+This slider contains `xpath` parameters to get the user attributes.
 
-    Username `xpath`
+* `Username xpath` The username `xpath` in the `CAS` response.
 
-    :   The username `xpath` in the `CAS` response.
+  ~~~
+  string(cas:user)
+  ~~~
 
-            string(cas:user)
+  for instance or
 
-        for instance or
-
+  ~~~
             concat(
               cas:attributes/cas:attribute[@name='uid'],
               substring(
@@ -52,6 +46,7 @@ specific to the `CAS Plugin`.
                 1 div not(cas:attributes/cas:attribute[@name = 'uid' or @name = 'edupersonprincipalname'])
               )
             )
+  ~~~
 
     Full name `xpath`
 
