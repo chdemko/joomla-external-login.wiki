@@ -34,5 +34,7 @@ common to all external login servers are:
 * `Status` The server status.
 * `Auto-register` Set true to auto-register new users.
 * `Auto-update` Set true to auto-update users.
+* `Change password` Allow external users to change their Joomla! password.
 * `Default user group` The default user group users belong to.
+* `Redirect` The redirect menu element when a successfull login occurs.
 
