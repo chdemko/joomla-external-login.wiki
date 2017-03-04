@@ -30,23 +30,9 @@ You have to install some `External Login Plugins` such the CAS server
 plugin to be able to create external login servers. The parameters
 common to all external login servers are:
 
-`Title`
-
-:   The server title. It must be unique.
-
-`Status`
-
-:   The server status.
-
-`Auto-register`
-
-:   Set true to auto-register new users.
-
-`Auto-update`
-
-:   Set true to auto-update users.
-
-`Default user group`
-
-:   The default user group users belong to.
+* `Title` The server title. It must be unique.
+* `Status` The server status.
+* `Auto-register` Set true to auto-register new users.
+* `Auto-update` Set true to auto-update users.
+* `Default user group` The default user group users belong to.
 
