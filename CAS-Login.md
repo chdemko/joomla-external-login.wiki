@@ -113,6 +113,7 @@ This slider contains `xpath` parameters to get the user attributes.
   for instance
 
 * `Integer groups` To consider integer groups as their Joomla! identifier.
+* `Group separator` The string that separates groups.
 
 `Connection`
 ------------
