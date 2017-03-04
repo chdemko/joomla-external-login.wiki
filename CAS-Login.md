@@ -68,11 +68,17 @@ This slider contains `xpath` parameters to get the user attributes.
     ),
     substring(
       cas:attributes/cas:attribute[@name = 'uid'],
-      1 div not(cas:attributes/cas:attribute[@name = 'displayname' or @name = 'edupersonprincipalname'])
+      1 div not(cas:attributes/cas:attribute[
+                  @name = 'displayname'
+               or @name = 'edupersonprincipalname'
+      ])
     ),
     substring(
       cas:user,
-      1 div not(cas:attributes/cas:attribute[@name = 'displayname' or @name = 'edupersonprincipalname' or @name = 'uid'])
+      1 div not(cas:attributes/cas:attribute[
+                  @name = 'displayname'
+               or @name = 'edupersonprincipalname' or @name = 'uid'
+      ])
     )
   )
   ~~~
@@ -80,7 +86,10 @@ This slider contains `xpath` parameters to get the user attributes.
 * `Email xpath` The email `xpath` in the `CAS` response.
 
   ~~~
-  concat(cas:user, substring('@univ-montp2.fr', 1 div not(contains(cas:user, '@'))))
+  concat(
+    cas:user,
+    substring('@univ-montp2.fr', 1 div not(contains(cas:user, '@')))
+  )
   ~~~
 
   for instance or
