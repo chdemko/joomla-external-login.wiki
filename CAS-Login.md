@@ -35,70 +35,72 @@ This slider contains `xpath` parameters to get the user attributes.
   for instance or
 
   ~~~
-            concat(
-              cas:attributes/cas:attribute[@name='uid'],
-              substring(
-                cas:attributes/cas:attribute[@name = 'edupersonprincipalname'],
-                1 div not(cas:attributes/cas:attribute[@name = 'uid'])
-              ),
-              substring(
-                cas:user,
-                1 div not(cas:attributes/cas:attribute[@name = 'uid' or @name = 'edupersonprincipalname'])
-              )
-            )
+  concat(
+    cas:attributes/cas:attribute[@name='uid'],
+    substring(
+      cas:attributes/cas:attribute[@name = 'edupersonprincipalname'],
+      1 div not(cas:attributes/cas:attribute[@name = 'uid'])
+    ),
+    substring(
+      cas:user,
+      1 div not(cas:attributes/cas:attribute[@name = 'uid' or @name = 'edupersonprincipalname'])
+    )
+  )
   ~~~
 
-    Full name `xpath`
+* `Full name xpath` The full name `xpath` in the `CAS` response.
 
-    :   The full name `xpath` in the `CAS` response.
+  ~~~
+  string(cas:user)
+  ~~~
 
-            string(cas:user)
+  for instance or
 
-        for instance or
+  ~~~
+  concat(
+    cas:attributes/cas:attribute[@name = 'displayname'],
+    substring(
+      cas:attributes/cas:attribute[@name='edupersonprincipalname'],
+      1 div not(cas:attributes/cas:attribute[@name = 'displayname'])
+    ),
+    substring(
+      cas:attributes/cas:attribute[@name = 'uid'],
+      1 div not(cas:attributes/cas:attribute[@name = 'displayname' or @name = 'edupersonprincipalname'])
+    ),
+    substring(
+      cas:user,
+      1 div not(cas:attributes/cas:attribute[@name = 'displayname' or @name = 'edupersonprincipalname' or @name = 'uid'])
+    )
+  )
+  ~~~
 
-            concat(
-              cas:attributes/cas:attribute[@name = 'displayname'],
-              substring(
-                cas:attributes/cas:attribute[@name='edupersonprincipalname'],
-                1 div not(cas:attributes/cas:attribute[@name = 'displayname'])
-              ),
-              substring(
-                cas:attributes/cas:attribute[@name = 'uid'],
-                1 div not(cas:attributes/cas:attribute[@name = 'displayname' or @name = 'edupersonprincipalname'])
-              ),
-              substring(
-                cas:user,
-                1 div not(cas:attributes/cas:attribute[@name = 'displayname' or @name = 'edupersonprincipalname' or @name = 'uid'])
-              )
-            )
+* `Email xpath` The email `xpath` in the `CAS` response.
 
-    Email `xpath`
+  ~~~
+  concat(cas:user, substring('@univ-montp2.fr', 1 div not(contains(cas:user, '@'))))
+  ~~~
 
-    :   The email `xpath` in the `CAS` response.
+  for instance or
 
-            concat(cas:user, substring('@univ-montp2.fr', 1 div not(contains(cas:user, '@'))))
+  ~~~
+  concat(
+    cas:attributes/cas:attribute[@name = 'mail'],
+    substring(
+      cas:user,
+      1 div not(cas:attributes/cas:attribute[@name = 'mail'])
+    )
+  )
+  ~~~
 
-        for instance or
+* `Groups xpath` The groups `xpath` in the `CAS` response.
 
-            concat(
-              cas:attributes/cas:attribute[@name = 'mail'],
-              substring(
-                cas:user,
-                1 div not(cas:attributes/cas:attribute[@name = 'mail'])
-              )
-            )
+  ~~~
+  cas:attributes/cas:attribute[@name = 'supannaffectation']
+  ~~~
 
-    Groups `xpath`
+  for instance
 
-    :   The groups `xpath` in the `CAS` response.
-
-            cas:attributes/cas:attribute[@name = 'supannaffectation']
-
-        for instance
-
-    Integer groups
-
-    :   To consider integer groups as their Joomla! identifier.
+* `Integer groups` To consider integer groups as their Joomla! identifier.
 
 `Connection`
 
