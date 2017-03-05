@@ -20,7 +20,7 @@ specific to the `CAS Plugin`.
 * `URL` The `CAS` server URL (`cas.univ-montp2.fr` for instance).
 * `Path` The `CAS` server path (`cas` for instance).
 * `Port` The `CAS` server port (`443` for instance).
-* `Use locale` Use the locale parameter. See See https://apereo.github.io/cas/4.0.x/installation/User-Interface-Customization.html#localization.
+* `Use locale` Use the [locale parameter](https://apereo.github.io/cas/4.0.x/installation/User-Interface-Customization.html#localization).
 
 `Attributes`
 ------------
